@@ -1,0 +1,1 @@
+GET http://localhost:3000/products?name=Calypso - Lemonade&price=55.88&expiration=2023-03-12&sortBy=name&order=ASC&limit=20&offset=0
