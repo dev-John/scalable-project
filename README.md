@@ -1,32 +1,238 @@
-# Flatirons Full-Stack Developer Coding Test
+# CSV Processor - Full-Stack Application
 
-Be sure to read **all** of this document carefully, and follow the guidelines within.
+A modern full-stack web application for uploading, processing, and managing CSV product data with real-time currency conversion capabilities.
 
-## Context
+## 🚀 Features
 
-Implement a full-stack web or mobile application that can upload, process, and store into a database the following CSV filem which contains a list of products. An example CSV file is located in data.csv in this repo.
+- **CSV File Upload**: Upload and process CSV files containing product data
+- **Real-time Processing**: Live progress tracking with Server-Sent Events (SSE)
+- **Currency Conversion**: Automatic currency conversion using real-time exchange rates
+- **Data Management**: Store and retrieve processed product data with filtering and sorting
+- **Scalable Architecture**: Built to handle large CSV files (200k+ rows)
+- **Modern UI**: Responsive React interface with Tailwind CSS and shadcn/ui components
 
-## Technology Choice
-1. Backend: Ruby on Rails, NestJS, .NET, or Python (choose the one you are being hired for)
-2. Frontend: React (for web candidates) or React Native (for mobile candidates)
+## 🏗️ Architecture
 
-## Requirements - Backend
+This is a monorepo containing two main applications:
 
-1. The products should be stored along with multiple exchange rates at the time of the upload utilizing this [API](https://github.com/fawazahmed0/exchange-api) (include at least 5 currencies). All product fields are required and must be present.
-2. Implement an endpoint that returns all the processed rows of product data along with the available currency conversions stored at the time of the upload. This endpoint should support filtering and sorting based on the name, price, and expiration fields
-4. The application should support CSV files with up to 200k rows, but easily scale to support more.
+### Backend (`csv-processor-server`)
 
-## Requirements - Frontend
-1. The front-end should display a file upload input that allows the user to select a CSV file from their device.
-2. While the file is uploading and being processed, there should be a loading indicator displaying progress of the upload.
-3. Once the file uploads, a success message should display and you should be able to browse a table of the uploaded products. 
+- **Framework**: NestJS with TypeScript
+- **Database**: PostgreSQL with TypeORM
+- **Cache**: Redis for performance optimization
+- **Queue Processing**: Bull Queue for background CSV processing
+- **API Documentation**: Swagger/OpenAPI
+- **Real-time Updates**: Server-Sent Events (SSE)
 
-## Submission
+### Frontend (`csv-processor-client`)
 
-1. Create a branch and send a Pull Request into main when you are done. All code must be in this repo as a monorepo. Please do not put your solutions in a public repository!
-2. In the pull request, please include a short video walk-through (< 5 minutes) of your code and the experience you built. Also, describe improvement opportunities. [Vidyard](https://www.vidyard.com/chrome-extension-screen-recording/?utm_source=google-ads&utm_medium=cpc&utm_campaign=ChromeExtensionScreenRecord&utm_content=Extention_ChromeExt&utm_term=computer%20screen%20recorder%20free_b&gclid=Cj0KCQiA0eOPBhCGARIsAFIwTs4sn5e2WT7CGOsil0csKejSIthegolcNF2hVsixwJIOXI1zKWW8eO4aAgoVEALw_wcB) is a good choice.
-3. [Fill out this form with a link to your Pull Request](https://share.hsforms.com/1U_u8KkLWS6edbYxOoP64Dwse3g0). 
+- **Framework**: React 19 with TypeScript
+- **Build Tool**: Vite
+- **Styling**: Tailwind CSS
+- **UI Components**: shadcn/ui with Radix UI primitives
+- **State Management**: TanStack Query (React Query)
+- **Data Tables**: TanStack Table
 
-## Questions
+## 🛠️ Technology Stack
 
-If you have any questions, just create a new issue in this repo and we will respond and get back to you quickly.
+### Backend Technologies
+
+- NestJS
+- TypeScript
+- PostgreSQL
+- TypeORM
+- Redis
+- Bull Queue
+- Swagger
+- Joi Validation
+- Multer (file uploads)
+
+### Frontend Technologies
+
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS
+- shadcn/ui
+- TanStack Query
+- TanStack Table
+- Axios
+- React Hook Form
+
+## 📋 Prerequisites
+
+- Node.js (v18 or higher)
+- PostgreSQL
+- Redis
+- npm or yarn
+
+## 🚀 Getting Started
+
+### 1. Clone the Repository
+
+```bash
+git clone <repository-url>
+cd csv-processor-monorepo
+```
+
+### 2. Backend Setup
+
+```bash
+cd csv-processor-server
+
+# Install dependencies
+npm install
+
+# Set up environment variables
+cp .env.example .env
+# Edit .env with your database and Redis configurations
+
+# Start PostgreSQL and Redis (using Docker Compose)
+docker-compose up -d
+
+# Run database migrations
+npm run db:migrate
+
+# Start the development server
+npm run start:dev
+```
+
+The backend will be available at `http://localhost:3000`
+
+### 3. Frontend Setup
+
+```bash
+cd csv-processor-client
+
+# Install dependencies
+npm install
+
+# Set up environment variables
+cp .env.example .env
+# Configure API endpoint if needed
+
+# Start the development server
+npm run dev
+```
+
+The frontend will be available at `http://localhost:5173`
+
+## 📊 API Endpoints
+
+### Products
+
+- `POST /products/upload` - Upload CSV file for processing
+- `GET /products` - Retrieve products with filtering and sorting
+- `GET /products/:id` - Get specific product details
+
+### Server-Sent Events
+
+- `GET /sse/processing-events` - Real-time processing updates
+
+### API Documentation
+
+Visit `http://localhost:3000/api` for interactive Swagger documentation.
+
+## 📁 Project Structure
+
+```
+├── csv-processor-server/          # Backend NestJS application
+│   ├── src/
+│   │   ├── product/              # Product module (controllers, services, entities)
+│   │   ├── database/             # Database configuration and migrations
+│   │   ├── currency/             # Currency conversion service
+│   │   ├── redis/                # Redis cache configuration
+│   │   ├── sse/                  # Server-Sent Events module
+│   │   └── shared/               # Shared utilities and pipes
+│   ├── test/                     # E2E tests
+│   └── uploads/                  # File upload directory
+│
+├── csv-processor-client/          # Frontend React application
+│   ├── src/
+│   │   ├── components/           # Reusable UI components
+│   │   ├── pages/                # Page components
+│   │   ├── hooks/                # Custom React hooks
+│   │   ├── services/             # API service layer
+│   │   └── lib/                  # Utility functions
+│   └── public/                   # Static assets
+│
+└── data.csv                      # Sample CSV file for testing
+```
+
+## 🔧 Development
+
+### Running Tests
+
+**Backend:**
+
+```bash
+cd csv-processor-server
+npm run test          # Unit tests
+npm run test:e2e       # End-to-end tests
+npm run test:cov       # Coverage report
+```
+
+**Frontend:**
+
+```bash
+cd csv-processor-client
+npm run lint           # ESLint
+```
+
+### Building for Production
+
+**Backend:**
+
+```bash
+cd csv-processor-server
+npm run build
+npm run start:prod
+```
+
+**Frontend:**
+
+```bash
+cd csv-processor-client
+npm run build
+npm run preview
+```
+
+## 🌟 Key Features Explained
+
+### CSV Processing
+
+- Supports large files with background processing
+- Real-time progress updates via SSE
+- Validation of required product fields
+- Error handling and reporting
+
+### Currency Conversion
+
+- Integration with exchange rate API
+- Multiple currency support (5+ currencies)
+- Historical rate storage
+- Real-time conversion calculations
+
+### Data Management
+
+- Advanced filtering and sorting capabilities
+- Pagination for large datasets
+- Search functionality
+- Export capabilities
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📝 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🔗 Links
+
+- [Backend API Documentation](http://localhost:3000/api)
+- [Frontend Application](http://localhost:5173)
